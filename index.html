@@ -153,7 +153,7 @@ pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;
     </div>
   </section>
 
-  <div class="foot">K&amp;Z Holdings: store financial controls. Responses go to your Area Coach and Accounts. Form v3.1.</div>
+  <div class="foot">K&amp;Z Holdings: store financial controls. Responses go to your Area Coach and Accounts. Form v3.2.</div>
 </div>
 
 <!-- KZ_CASE_START -->
@@ -238,6 +238,40 @@ var TYPES = {
     {id:'counterbalance',label:'Should we expect a counterbalance that brings this to zero?',type:'yn',req:1},
     {id:'counterbalance_date',label:'Which trading day will it balance against?',type:'date',req:1,showIf:{id:'counterbalance',eq:'Yes'}},
     {id:'counterbalance_amount',label:'Expected counterbalance (£)',type:'money',req:1,showIf:{id:'counterbalance',eq:'Yes'},hint:'Opposite sign to the amount flagged, for example -437.25.'}
+  ]},
+  float:{name:'Float count check',q:[
+    {id:'h_safe',label:'Safe float count: must be between £250 and £1,000',type:'head'},
+    {id:'count_time',label:'Time of this count',type:'time',req:1},
+    {id:'counted_by',label:'Counted by',type:'text',req:1,hint:'Two people are needed for every safe count.'},
+    {id:'witnessed_by',label:'Witnessed by',type:'text',req:1},
+    {id:'rmf_safe',label:'Safe float value showing on the system (£)',type:'money',req:1},
+    {id:'d50',label:'£50 notes (value held, £)',type:'money',req:1},
+    {id:'d20',label:'£20 notes (value held, £)',type:'money',req:1},
+    {id:'d10',label:'£10 notes (value held, £)',type:'money',req:1},
+    {id:'d5',label:'£5 notes (value held, £)',type:'money',req:1},
+    {id:'d2',label:'£2 coins (value held, £)',type:'money',req:1},
+    {id:'d1',label:'£1 coins (value held, £)',type:'money',req:1},
+    {id:'p50',label:'50p coins (value held, £)',type:'money',req:1},
+    {id:'p20',label:'20p coins (value held, £)',type:'money',req:1},
+    {id:'p10',label:'10p coins (value held, £)',type:'money',req:1},
+    {id:'p5',label:'5p coins (value held, £)',type:'money',req:1},
+    {id:'p2',label:'2p coins (value held, £)',type:'money',req:1},
+    {id:'p1',label:'1p coins (value held, £)',type:'money',req:1},
+    {id:'loose',label:'Loose £ (value held, £)',type:'money',req:1},
+    {id:'safe_total',label:'Safe float total counted (£)',type:'calc',sum:['d50','d20','d10','d5','d2','d1','p50','p20','p10','p5','p2','p1','loose'],hint:'Worked out for you from the lines above. Enter 0 where you hold none.'},
+    {id:'safe_diff',label:'Counted less system value (£)',type:'calc',diff:['safe_total','rmf_safe'],hint:'Worked out for you.'},
+    {id:'h_till',label:'Till floats: no more than £100 per float',type:'head'},
+    {id:'float_a',label:'Float A (£)',type:'money',req:1},
+    {id:'float_b',label:'Float B (£)',type:'money'},
+    {id:'float_c',label:'Float C (£)',type:'money'},
+    {id:'float_d',label:'Float D (£)',type:'money'},
+    {id:'till_total',label:'Till floats total (£)',type:'calc',sum:['float_a','float_b','float_c','float_d'],hint:'Worked out for you. Leave a float blank if the store does not use it.'},
+    {id:'h_fix',label:'Putting it right',type:'head'},
+    {id:'cause',label:'Main reason the float is outside the limit',type:'select',req:1,full:1,opts:['Change order too large or too small','Excess not banked','Cash moved between safe and tills without a transfer entry','System value not updated after a count','Counting or keying error','Float is within the limits','Unexplained','Other']},
+    {id:'within_limits',label:'Are the safe and every till float now within the limits?',type:'yn',req:1},
+    {id:'excess_banked',label:'Excess banked or change ordered (£)',type:'money',showIf:{id:'within_limits',eq:'Yes'}},
+    {id:'excess_ref',label:'Banking slip or change order reference',type:'text',showIf:{id:'within_limits',eq:'Yes'}},
+    {id:'fix_date',label:'If not, date it will be corrected',type:'date',req:1,showIf:{id:'within_limits',eq:'No'}}
   ]},
   safe:{name:'Safe / float',q:[
     {id:'safe_count',label:'Which safe count?',type:'select',req:1,opts:['Morning','Changeover','Night']},
@@ -519,7 +553,9 @@ function applyRole(){
   $('btnSubmit').textContent=ac?'Submit close-out':'Submit to Area Coach and Accounts';
 }
 function recalc(){
-  ACTIVE.forEach(function(q){if(q.type==='calc'&&$(q.id)){var a=parseFloat($(q.diff[0]).value),b=parseFloat($(q.diff[1]).value);$(q.id).value=(isNaN(a)||isNaN(b))?'':(Math.round((a-b)*100)/100).toFixed(2);}});
+  ACTIVE.forEach(function(q){if(q.type==='calc'&&$(q.id)){
+    if(q.sum){var t=0,any=false;q.sum.forEach(function(k){var v=parseFloat($(k)&&$(k).value);if(!isNaN(v)){t+=v;any=true;}});$(q.id).value=any?(Math.round(t*100)/100).toFixed(2):'';}
+    else{var a=parseFloat($(q.diff[0]).value),b=parseFloat($(q.diff[1]).value);$(q.id).value=(isNaN(a)||isNaN(b))?'':(Math.round((a-b)*100)/100).toFixed(2);}}});
 }
 function renderDecl(){var d=$('decl');DECL.forEach(function(q){d.appendChild(field(q));});}
 
@@ -593,7 +629,7 @@ function collect(){
 }
 function subject(r){return '[KZ-FIN] '+r.caseId+' | KFC '+r.store+' | '+TYPES[r.check].name+' | RESPONSE';}
 function bodyText(r){
-  var L=['KZ-FIN RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Check: '+r.check,'Flagged: '+r.flagged,'Form: 3.1','--- Answers ---'];
+  var L=['KZ-FIN RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Check: '+r.check,'Flagged: '+r.flagged,'Form: 3.2','--- Answers ---'];
   Object.keys(r.answers).forEach(function(k){
     var v=r.answers[k];
     if(Array.isArray(v)){
