@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>K&amp;Z Financial Investigation Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#141B2B;--red:#E4002B;--red-hover:#C40024;--ink:#1D2733;--muted:#6B7785;--hmuted:#8A94A6;--canvas:#F4F5F7;--line:#E6E9EE;--white:#FFFFFF;--good:#2E8B57;--good-bg:#DCEFE3;--good-tx:#1E6B41;--watch-bg:#FBEED6;--watch-tx:#9A6512;--pri-bg:#FBDCD5;--pri-tx:#A02F16;--alert:#FDECEC}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.45}
+.page{max-width:860px;margin:0 auto;padding:20px 18px 48px}
+.hdr{background:var(--navy);border-top:5px solid var(--red);border-radius:10px;color:#fff;padding:16px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.hdr img{height:38px;width:auto;display:block}
+.hdr .t{flex:1 1 240px;min-width:0}
+.hdr h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.hdr .sub{color:var(--hmuted);font-size:13px;margin-top:2px}
+.hdr .meta{text-align:right;font-size:12px;color:var(--hmuted);font-variant-numeric:tabular-nums}
+.hdr .meta b{color:#fff;font-weight:600;display:block;font-size:13px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:14px}
+.card h2{margin:0;font-size:14px;font-weight:700}
+.card .desc{color:var(--muted);font-size:12px;margin:2px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:10px 12px;min-width:0}
+.kpi.hl{border-top-color:var(--red)}
+.kpi .l{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kpi .v{font-size:17px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi.hl .v{font-size:20px;color:var(--pri-tx)}
+.facts{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}
+.facts th{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}
+.facts td{padding:7px 0;border-bottom:1px solid var(--line)}
+.facts td:last-child,.facts th:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{background:var(--alert);border-left:4px solid var(--red);border-radius:6px;padding:10px 12px;margin-top:14px;font-size:13px}
+.badge{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700}
+.badge.due{background:var(--watch-bg);color:var(--watch-tx)}
+.badge.over{background:var(--pri-bg);color:var(--pri-tx)}
+.badge.ok{background:var(--good-bg);color:var(--good-tx)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.f{min-width:0}
+.f.full{grid-column:1/-1}
+label.q{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+label.q .req{color:var(--red)}
+.hint{font-size:11.5px;color:var(--muted);margin-top:4px}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid #CBD2DB;border-radius:7px;padding:9px 10px;min-height:40px}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.seg label:focus-within{outline:2px solid var(--navy);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid #CBD2DB;border-radius:7px;overflow:hidden}
+.seg label{padding:9px 18px;font-weight:600;font-size:13px;cursor:pointer;min-height:40px;display:flex;align-items:center;background:#fff}
+.seg label+label{border-left:1px solid #CBD2DB}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label.on{background:var(--red);color:#fff}
+.sech{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--navy)}
+.sech small{display:block;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{border:1px solid #CBD2DB;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;cursor:pointer;background:#fff;min-height:38px;display:flex;align-items:center}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chips label:focus-within{outline:2px solid var(--navy);outline-offset:2px}
+.chk{border:1px solid var(--line);border-radius:8px;background:#FBFCFD;padding:2px 12px}
+.chk .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.chk .r:last-child{border-bottom:0}
+.chk .r>span{flex:1 1 240px;font-size:13px}
+.chk .seg label{padding:6px 12px;min-height:34px;font-size:12.5px}
+input.calc{background:var(--canvas);border-color:var(--line);font-weight:700}
+.lines{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#FBFCFD}
+.lrow{display:grid;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+.lrow .n{font-size:11px;font-weight:700;color:var(--muted);padding-bottom:11px;font-variant-numeric:tabular-nums}
+.lrow .c{min-width:0}
+.lrow .c span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow input,.lrow select{min-height:38px;padding:7px 8px}
+.lrow input[readonly]{background:var(--canvas);color:var(--ink);border-color:var(--line)}
+.lrow .x{border:1px solid #CBD2DB;background:#fff;border-radius:7px;min-height:38px;width:38px;cursor:pointer;color:var(--muted);font-size:16px;line-height:1}
+.lrow .x:hover{border-color:var(--red);color:var(--red)}
+.lfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px}
+.lfoot .tot{font-weight:700;font-variant-numeric:tabular-nums;font-size:13px}
+.lfoot .tot small{font-weight:600;margin-left:8px}
+.lfoot .tot small.ok{color:var(--good-tx)}.lfoot .tot small.diff{color:var(--pri-tx)}
+.kz-btn.sm{padding:8px 14px;min-height:38px;font-size:13px}
+.err{color:var(--pri-tx);font-size:11.5px;font-weight:600;margin-top:4px;display:none}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select,.f.bad textarea,.f.bad .seg{border-color:var(--red)}
+.confirm{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.confirm input{width:18px;height:18px;margin-top:1px;accent-color:var(--red)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.kz-btn{background:var(--red);color:#fff;border:0;border-radius:7px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.kz-btn:hover{background:var(--red-hover)}
+.kz-btn.sec{background:var(--navy)}
+.kz-btn.sec:hover{background:#0c1220}
+.status{font-size:12.5px;color:var(--muted)}
+.done{display:none;border-left:4px solid var(--good)}
+.done.show{display:block}
+.done ol{margin:8px 0 0 18px;padding:0}
+.done li{margin:4px 0}
+pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;padding:10px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;margin:10px 0 0;font-family:ui-monospace,Consolas,monospace}
+.foot{color:var(--muted);font-size:11.5px;margin-top:16px;text-align:center}
+@media (max-width:640px){.grid{grid-template-columns:1fr}.hdr .meta{text-align:left}.lrow{grid-template-columns:1fr 1fr!important}.lrow .n{grid-column:1/-1;padding-bottom:0}.lrow .x{justify-self:end}}
+@media print{body{background:#fff}.actions,.done,.kz-btn,.lrow .x{display:none!important}.card{break-inside:avoid}.hdr{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hdr">
+    <img alt="K&amp;Z" src="data:image/png;base64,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">
+    <div class="t">
+      <h1>Financial Investigation Form</h1>
+      <div class="sub" id="subTitle">KFC store financial controls</div>
+    </div>
+    <div class="meta"><b id="caseRef">New case</b><span id="dueLine"></span></div>
+  </header>
+
+  <section class="card" id="caseCard">
+    <h2>What was flagged</h2>
+    <div class="desc" id="caseDesc">Figures are taken from the store's daily financial return.</div>
+    <div class="kpis" id="kpis"></div>
+    <table class="facts" id="facts"></table>
+    <div class="note" id="note" hidden></div>
+    <div class="grid" id="manual" hidden style="margin-top:4px"></div>
+  </section>
+
+  <form id="frm" novalidate>
+    <section class="card">
+      <h2 id="invTitle">Your investigation</h2>
+      <div class="desc" id="invDesc">Answer every question marked <span style="color:#E4002B">*</span>. Keep answers factual: what happened, who was involved, what you checked.</div>
+      <div class="grid" id="questions"></div>
+    </section>
+
+    <section class="card">
+      <h2>Declaration</h2>
+      <div class="desc" id="declDesc">Completed by the RGM or the manager in charge.</div>
+      <div class="grid" id="decl"></div>
+      <div class="f full" id="f_confirm" style="margin-top:14px">
+        <label class="confirm"><input type="checkbox" id="confirm"><span id="confirmText">I confirm the information above is accurate and that I have checked the cash, paperwork and till reads myself.</span></label>
+        <div class="err">Please tick to confirm.</div>
+      </div>
+      <div class="actions">
+        <button type="submit" class="kz-btn" id="btnSubmit">Submit to Area Coach and Accounts</button>
+        <button type="button" class="kz-btn sec" id="btnPrint">Print / PDF</button>
+        <span class="status" id="status" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+  </form>
+
+  <section class="card done" id="done" tabindex="-1">
+    <h2 id="doneTitle">Almost done: send the email</h2>
+    <div id="doneBody"></div>
+    <pre class="out" id="out"></pre>
+    <div class="actions">
+      <button type="button" class="kz-btn" id="btnCopy">Copy response</button>
+      <button type="button" class="kz-btn sec" id="btnAgain">Open email again</button>
+    </div>
+  </section>
+
+  <div class="foot">K&amp;Z Holdings: store financial controls. Responses go to your Area Coach and Accounts. Form v3.</div>
+</div>
+
+<!-- KZ_CASE_START -->
+<script id="kz-case" type="application/json">{}</script>
+<!-- KZ_CASE_END -->
+
+<script>
+(function(){
+'use strict';
+/* ---------- configuration ---------- */
+var CONFIG = {
+  // Leave blank to submit by email (mailto). Set to an HTTPS endpoint (for example a Power Automate
+  // HTTP trigger) to post the response directly without needing a mail app on the store PC.
+  SUBMIT_ENDPOINT: '',
+  MAILTO_MAX: 1900,
+  STORES: ['Hastings','Wallington','Purley','Chessington','Rustington','Newhaven','Crawley','Earlsfield','Colonnades','Brighton Western Road','Worcester Park','Ferndown','Brighton Marina','Waterlooville']
+};
+var YN = ['Yes','No'];
+var REFUND_REASONS=['Wrong order keyed','Customer complaint','Product unavailable','Payment or card failure','Training error','Duplicate transaction','Unexplained','Other'];
+var VOID_REASONS=['Order changed by customer','Keying error','Training error','Payment failure','Test transaction','Unexplained','Other'];
+var YNA = ['Yes','No','N/A'];
+var VTYPES=['Cashier float','Cashier till','Safe','Deposit or banking','Forged notes','Hold-up','Burglary','Other'];
+var CASHIER=['Cashier float','Cashier till'];
+var TYPES = {
+  cash:{name:'Cash short / over',q:[
+    {id:'h_type',type:'head',label:'Type of variance'},
+    {id:'variance_type',label:'Where is the variance? Tick all that apply',type:'multi',req:1,full:1,opts:VTYPES},
+    {id:'police_contact',label:'Police officer name or number',type:'text',req:1,showIf:{id:'variance_type',has:['Hold-up','Burglary']}},
+    {id:'crime_ref',label:'Crime reference',type:'text',req:1,showIf:{id:'variance_type',has:['Hold-up','Burglary']}},
+
+    {id:'h_who',type:'head',label:'Who was involved'},
+    {id:'shift_runner',label:'Shift runner on the day',type:'text',req:1},
+    {id:'tills',label:'Till(s) involved',type:'text',hint:'For example Till 2, Drive-thru 1'},
+    {id:'employee',label:'Team member responsible for the till or float',type:'text',req:1,showIf:{id:'variance_type',has:CASHIER}},
+    {id:'payroll_no',label:'Their payroll number',type:'text',req:1,showIf:{id:'variance_type',has:CASHIER}},
+
+    {id:'h_count',type:'head',label:'Counts',sub:'Two people must be present at every count.'},
+    {id:'recounted',label:'Has the cash been recounted by a second person?',type:'yn',req:1},
+    {id:'recount_variance',label:'Variance after recount (£)',type:'money',hint:'Use a minus for short, for example -12.50. Enter 0 if it now balances.'},
+    {id:'counted_by',label:'Cashier who counted',type:'text',req:1},
+    {id:'witnessed_by',label:'Manager in charge who witnessed',type:'text',req:1},
+    {id:'zread',label:'Z read checked against the cash-up?',type:'yn',req:1},
+    {id:'cctv',label:'CCTV reviewed?',type:'yn'},
+    {id:'float_lines',label:'Till float counts',type:'lines',full:1,req:1,start:1,max:6,sum:'variance',matchAmount:false,totalLabel:'Float variance',addLabel:'Add float',showIf:{id:'variance_type',has:['Cashier float']},hint:'One line for every float, including the ones that balance. Write the float name on each count slip.',
+      cols:[{id:'float',label:'Float',type:'text',req:1,w:.9},{id:'expected',label:'Expected £',type:'money',req:1,w:1},{id:'counted',label:'Counted £',type:'money',req:1,w:1},{id:'variance',label:'Variance £',type:'money',diff:['counted','expected'],w:1},{id:'by',label:'Counted by',type:'text',req:1,w:1.3}]},
+    {id:'safe_count',label:'Which safe count?',type:'select',req:1,opts:['Morning','Changeover','Night'],showIf:{id:'variance_type',has:['Safe']}},
+    {id:'safe_expected',label:'Safe amount expected in RMF (£)',type:'money',req:1,showIf:{id:'variance_type',has:['Safe']}},
+    {id:'safe_counted',label:'Safe amount counted (£)',type:'money',req:1,showIf:{id:'variance_type',has:['Safe']}},
+    {id:'safe_variance',label:'Safe variance (£)',type:'calc',diff:['safe_counted','safe_expected'],showIf:{id:'variance_type',has:['Safe']},hint:'Worked out for you: counted less expected.'},
+
+    {id:'h_cashier',type:'head',label:'Cashier checks',showIf:{id:'variance_type',has:CASHIER}},
+    {id:'cashier_checks',label:'Answered by the team member',type:'checks',full:1,req:1,opts:YNA,showIf:{id:'variance_type',has:CASHIER},items:[
+      {id:'own_float',label:'Did you count your own float?'},
+      {id:'change',label:'Did you verify all change you were given?'},
+      {id:'voids',label:'Have all voids been completed?'},
+      {id:'dropbox',label:'Did you check inside and behind the drop box?'},
+      {id:'drawer',label:'Did you check behind the till drawer?'},
+      {id:'locked',label:'Were you signed off and the drawer locked when you went on break?'}]},
+    {id:'accounted',label:'Accounted for in the cash-up',type:'multi',full:1,opts:['Chicken cheques','Luncheon vouchers','Paid outs'],showIf:{id:'variance_type',has:CASHIER},hint:'Tick each one that was checked and included.'},
+
+    {id:'h_rec',type:'head',label:'Records and system'},
+    {id:'records',label:'Paperwork for this trading day',type:'checks',full:1,req:1,opts:YN,items:[
+      {id:'daily',label:'Daily cash report completed and filed?'},
+      {id:'weekly',label:'Weekly cash report up to date?'},
+      {id:'voids',label:'Void and refund slips kept and signed?'},
+      {id:'archive',label:'All of it archived in the cash folder?'}]},
+    {id:'unrecorded_move',label:'Was change or cash moved between the safe and tills without an RMF entry?',type:'yn',req:1},
+    {id:'unrecorded_amount',label:'How much was moved? (£)',type:'money',req:1,showIf:{id:'unrecorded_move',eq:'Yes'}},
+    {id:'system_fault',label:'Did a till or system fault contribute?',type:'yn',req:1,hint:'For example a float that could not be closed on the till.'},
+    {id:'incident_ref',label:'Fujitsu incident number',type:'text',req:1,showIf:{id:'system_fault',eq:'Yes'},hint:'Raise the incident on the day, not later.'},
+    {id:'incident_date',label:'Date the incident was raised',type:'date',req:1,showIf:{id:'system_fault',eq:'Yes'}},
+
+    {id:'h_fix',type:'head',label:'Cause and putting it right'},
+    {id:'cause',label:'Main cause',type:'select',req:1,full:1,opts:['Counting error at cash-up','Wrong change given','Till float set incorrectly','Float not closed on the till','Change moved without a transfer entry','Banking or deposit keyed incorrectly','Refund, void or overring not processed','Paid out not recorded','Cash-up incomplete or keyed late','Till or system fault','Offsets against another day','Theft or robbery','Unexplained','Other']},
+    {id:'recon_lines',label:'What explains the variance?',type:'lines',full:1,start:1,max:6,sum:'amount',matchAmount:false,residual:1,totalLabel:'Explained',addLabel:'Add item',hint:'One line for each amount found or corrected. Use a plus for money found and a minus for money missing. Leave empty if nothing explains it.',
+      cols:[{id:'item',label:'What',type:'select',req:1,opts:['Counting error corrected on recount','Safe surplus','Safe shortage','Float surplus','Float shortage','Corrective banking','Counterbalance on another day','Paid out not recorded','Other'],w:1.7},{id:'ref',label:'Reference or note',type:'text',w:1.5},{id:'amount',label:'Amount £',type:'money',req:1,w:.9}]},
+    {id:'bank_correct',label:'Has a corrective banking been made?',type:'yn',req:1},
+    {id:'bank_amount',label:'Corrective banking amount (£)',type:'money',req:1,showIf:{id:'bank_correct',eq:'Yes'}},
+    {id:'bank_giro',label:'Giro or bag number',type:'text',req:1,showIf:{id:'bank_correct',eq:'Yes'}},
+    {id:'bank_date',label:'Date banked',type:'date',req:1,showIf:{id:'bank_correct',eq:'Yes'}},
+    {id:'correctable',label:'Can this be corrected?',type:'yn',req:1},
+    {id:'counterbalance',label:'Should we expect a counterbalance that brings this to zero?',type:'yn',req:1},
+    {id:'counterbalance_date',label:'Which trading day will it balance against?',type:'date',req:1,showIf:{id:'counterbalance',eq:'Yes'}},
+    {id:'counterbalance_amount',label:'Expected counterbalance (£)',type:'money',req:1,showIf:{id:'counterbalance',eq:'Yes'},hint:'Opposite sign to the amount flagged, for example -437.25.'}
+  ]},
+  safe:{name:'Safe / float',q:[
+    {id:'safe_count',label:'Which safe count?',type:'select',req:1,opts:['Morning','Changeover','Night']},
+    {id:'cause',label:'Reason for the change',type:'select',req:1,opts:['Loomis change order received','Transfer to banking','Float moved to or from tills','Change moved without a transfer entry','Counting or keying error','Unexplained','Other']},
+    {id:'safe_expected',label:'Safe amount expected in RMF (£)',type:'money',req:1},
+    {id:'counted_value',label:'Safe value counted now (£)',type:'money',req:1},
+    {id:'safe_variance',label:'Safe variance (£)',type:'calc',diff:['counted_value','safe_expected'],hint:'Worked out for you: counted less expected.'},
+    {id:'unrecorded_move',label:'Was change or cash moved without an RMF entry?',type:'yn',req:1},
+    {id:'witness_1',label:'Witness 1 (counted)',type:'text',req:1,hint:'Two witnesses are needed for every safe count.'},
+    {id:'witness_2',label:'Witness 2 (checked)',type:'text',req:1},
+    {id:'ref',label:'Loomis change order or transfer note reference',type:'text'},
+    {id:'ref_amount',label:'Amount on that order or note (£)',type:'money'},
+    {id:'float_lines',label:'Till float counts',type:'lines',full:1,start:1,max:6,sum:'variance',matchAmount:false,totalLabel:'Float variance',addLabel:'Add float',hint:'Fill in if any float was checked. Write the float name on each count slip.',
+      cols:[{id:'float',label:'Float',type:'text',req:1,w:.9},{id:'expected',label:'Expected £',type:'money',req:1,w:1},{id:'counted',label:'Counted £',type:'money',req:1,w:1},{id:'variance',label:'Variance £',type:'money',diff:['counted','expected'],w:1},{id:'by',label:'Counted by',type:'text',req:1,w:1.3}]},
+    {id:'bankings_affected',label:'Does this affect any bankings or Loomis collections?',type:'yn',req:1},
+    {id:'banking_lines',label:'Bankings affected',type:'lines',full:1,req:1,start:1,max:7,sum:'amount',matchAmount:false,addLabel:'Add banking',showIf:{id:'bankings_affected',eq:'Yes'},hint:'One line per banking, up to 7.',
+      cols:[{id:'date',label:'Banking date',type:'date',req:1,w:1.1},{id:'slip',label:'Slip or bag number',type:'text',req:1,w:1.3},{id:'amount',label:'Amount £',type:'money',req:1,w:1}]}
+  ]},
+  meals:{name:'Staff meals',q:[
+    {id:'value_correct',label:'Is the recorded staff meal value correct?',type:'yn',req:1},
+    {id:'manager',label:'Manager in charge',type:'text',req:1},
+    {id:'cause',label:'Main cause',type:'select',req:1,full:1,opts:['Meals not rung through','Rung under the wrong key','Extra staff, training or support team on shift','Visitor or contractor meals','Policy not followed','Unexplained','Other']},
+    {id:'meal_lines',label:'Staff meals taken on the day',type:'lines',full:1,req:1,start:3,max:25,sum:'value',addLabel:'Add staff meal',hint:'One line for every staff meal, up to 25. Lines already filled in come from the till data: add the team member for each.',
+      cols:[{id:'time',label:'Time',type:'time',req:1,w:.9,lock:1},{id:'manager',label:'Manager code',type:'text',req:1,w:1,lock:1},{id:'value',label:'Meal value £',type:'money',req:1,w:.9,lock:1},{id:'name',label:'Team member',type:'text',req:1,w:1.8}]}
+  ]},
+  refunds:{name:'Refunds',q:[
+    {id:'refund_lines',label:'Every refund on the day',type:'lines',full:1,req:1,start:1,max:30,sum:'value',addLabel:'Add refund',hint:'Take these from the till refund report. One line per refund.',
+      cols:[{id:'time',label:'Time',type:'time',req:1,w:.9},{id:'value',label:'Value £',type:'money',req:1,w:.9},{id:'manager',label:'Manager code',type:'text',req:1,w:1},{id:'cashier',label:'Cashier code',type:'text',req:1,w:1},{id:'reason',label:'Reason',type:'select',req:1,opts:REFUND_REASONS,w:1.6}]},
+    {id:'receipts',label:'Receipts retained and signed?',type:'yn',req:1},
+    {id:'complaint_logged',label:'Customer complaints logged where relevant?',type:'yn'}
+  ]},
+  voids:{name:'Voids',q:[
+    {id:'void_lines',label:'Every void on the day',type:'lines',full:1,req:1,start:1,max:30,sum:'value',addLabel:'Add void',hint:'Lines already filled in come from the till data. Add the manager code and reason for each.',
+      cols:[{id:'time',label:'Time',type:'time',req:1,w:.9,lock:1},{id:'value',label:'Value £',type:'money',req:1,w:.9,lock:1},{id:'manager',label:'Manager code',type:'text',req:1,w:1},{id:'cashier',label:'Cashier code',type:'text',req:1,w:1,lock:1},{id:'reason',label:'Reason',type:'select',req:1,opts:VOID_REASONS,w:1.6}]},
+    {id:'receipts',label:'Void slips retained and signed?',type:'yn',req:1}
+  ]},
+  banking:{name:'Banking',q:[
+    {id:'banking_lines',label:'Bankings for the day',type:'lines',full:1,req:1,start:1,max:3,sum:'amount',addLabel:'Add banking',hint:'One line per banking, up to 3 in a day.',
+      cols:[{id:'amount',label:'Slip amount £',type:'money',req:1,w:1},{id:'slip',label:'Slip number',type:'text',req:1,w:1.2},{id:'seal',label:'Bag seal number',type:'text',req:1,w:1.2},{id:'banked_by',label:'Banked by',type:'text',req:1,w:1.2}]},
+    {id:'collected_date',label:'Date collected by Loomis',type:'date'},
+    {id:'cause',label:'Reason for the difference',type:'select',req:1,opts:['Deposit keyed incorrectly','Bag not collected','Counting error','Loomis count difference','Unexplained','Other']}
+  ]},
+  paidout:{name:'Paid outs',q:[
+    {id:'paidout_lines',label:'Every paid out on the day',type:'lines',full:1,req:1,start:1,max:10,sum:'gross',addLabel:'Add paid out',hint:'Exactly what was bought, from whom, by whom, and who authorised it. Gross is worked out from net plus VAT.',
+      cols:[{id:'item',label:'What was purchased',type:'text',req:1,w:1.8},{id:'supplier',label:'Supplier',type:'text',req:1,w:1.2},{id:'net',label:'Net £',type:'money',req:1,w:.8},{id:'vat',label:'VAT £',type:'money',req:1,w:.8},{id:'gross',label:'Gross £',type:'money',calc:['net','vat'],w:.8},{id:'by',label:'Purchased by',type:'text',req:1,w:1.1},{id:'auth',label:'Authorised by',type:'text',req:1,w:1.1}]},
+    {id:'receipts',label:'VAT receipt attached to the daily paperwork?',type:'yn',req:1}
+  ]},
+  acclose:{name:'Area Coach close-out',ac:1,noCommon:1,q:[
+    {id:'review_date',label:'Date you reviewed this',type:'date',req:1},
+    {id:'in_store',label:'Reviewed in the store with the team?',type:'yn',req:1},
+    {id:'agree',label:"Do you agree with the store's explanation?",type:'yn',req:1},
+    {id:'paperwork_ok',label:'Was the cash paperwork complete and filed?',type:'yn',req:1},
+    {id:'evidence',label:'Evidence you checked',type:'multi',req:1,full:1,opts:['Cash-up paperwork','Z reads','Void and refund slips','Safe and float counts','Banking slips','RMF reports','CCTV']},
+    {id:'findings',label:'Your findings',type:'area',req:1,full:1,max:500,hint:'Facts only. Maximum 500 characters. Do not include HR detail.'},
+    {id:'residual',label:'Amount still unexplained after your review (£)',type:'money',req:1,hint:'Enter 0 if it is fully explained. Use a minus for short.'},
+    {id:'accounts_action',label:'What should Accounts do?',type:'select',req:1,opts:['No adjustment needed','Counterbalance expected','Corrective banking made','Write-off requested','Hold: still under investigation']},
+    {id:'coaching',label:'Coaching given?',type:'yn',req:1},
+    {id:'coached',label:'Who was coached, and on what?',type:'text',req:1,showIf:{id:'coaching',eq:'Yes'}},
+    {id:'hr_referral',label:'Referred to the HR process?',type:'yn',req:1,hint:'Yes or No only. Names and details go to HR directly, not on this form.'},
+    {id:'next_check',label:'Date of your next check at this store',type:'date',req:1},
+    {id:'close',label:'Can this case be closed?',type:'yn',req:1,full:1}
+  ]}
+};
+var COMMON = [
+  {id:'explanation',label:'What happened?',type:'area',req:1,full:1,max:400,hint:'Facts only. Maximum 400 characters.'},
+  {id:'action',label:'What have you done to stop it happening again?',type:'area',req:1,full:1,max:300,hint:'Maximum 300 characters.'}
+];
+var DECL = [
+  {id:'completed_by',label:'Your name',type:'text',req:1},
+  {id:'role',label:'Your role',type:'select',req:1,opts:['RGM','Assistant Manager','Shift Manager','Area Coach']}
+];
+
+/* ---------- helpers ---------- */
+function $(id){return document.getElementById(id);}
+function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs){for(var k in attrs){if(k==='text'){n.textContent=attrs[k];}else if(k==='cls'){n.className=attrs[k];}else{n.setAttribute(k,attrs[k]);}}}(kids||[]).forEach(function(c){n.appendChild(c);});return n;}
+function fmtDate(iso){if(!iso)return '';var d=new Date(iso.length===10?iso+'T12:00:00':iso);if(isNaN(d))return iso;return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function fmtDateTime(iso){var d=new Date(iso);if(isNaN(d))return iso;return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
+function pad(n){return (n<10?'0':'')+n;}
+function nowStamp(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function b64urlDecode(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var bin=atob(s);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new TextDecoder().decode(bytes);}
+function validEmail(s){return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s);}
+
+/* ---------- load the case ---------- */
+function loadCase(){
+  var c=null;
+  try{var m=/[#&]c=([A-Za-z0-9_\-=]+)/.exec(location.hash||'');if(m){c=JSON.parse(b64urlDecode(m[1]));}}catch(e){c=null;}
+  if(!c){try{var raw=JSON.parse($('kz-case').textContent||'{}');if(raw&&raw.caseId){c=raw;}}catch(e){}}
+  return c;
+}
+var CASE=loadCase();
+var MANUAL=!CASE;
+if(MANUAL){CASE={caseId:'',type:'cash',store:'',tradingDate:'',headline:'',facts:[],returnTo:[],cc:[]};}
+if(!TYPES[CASE.type]){CASE.type='cash';}
+CASE.returnTo=(CASE.returnTo||[]).filter(validEmail);
+CASE.cc=(CASE.cc||[]).filter(validEmail);
+
+/* ---------- render the case summary ---------- */
+function kpi(label,value,hl){return el('div',{cls:'kpi'+(hl?' hl':'')},[el('div',{cls:'l',text:label}),el('div',{cls:'v',text:value||'-'})]);}
+function renderCase(){
+  var t=TYPES[CASE.type];
+  $('subTitle').textContent=t.name+(CASE.store?' | KFC '+CASE.store:'');
+  $('caseRef').textContent=CASE.caseId||'New case';
+  document.title='K&Z Investigation'+(CASE.caseId?' '+CASE.caseId:'');
+  var k=$('kpis');k.textContent='';
+  if(!MANUAL){
+    k.appendChild(kpi('Store','KFC '+CASE.store));
+    k.appendChild(kpi('Trading date',fmtDate(CASE.tradingDate)));
+    k.appendChild(kpi('Check',t.name));
+    k.appendChild(kpi('Flagged',CASE.headline,true));
+  }
+  var due=$('dueLine');due.textContent='';
+  if(CASE.due){
+    var over=new Date()>new Date(CASE.due);
+    due.appendChild(el('span',{cls:'badge '+(over?'over':'due'),text:(over?'Overdue: was due ':'Due ')+fmtDateTime(CASE.due)}));
+  }
+  var f=$('facts');f.textContent='';
+  if(CASE.facts&&CASE.facts.length){
+    f.appendChild(el('tr',null,[el('th',{text:'From the daily return'}),el('th',{text:'Value'})]));
+    CASE.facts.forEach(function(x){f.appendChild(el('tr',null,[el('td',{text:String(x.label)}),el('td',{text:String(x.value)})]));});
+  }
+  if(CASE.note){$('note').hidden=false;$('note').textContent=CASE.note;}
+  if(MANUAL){renderManual();}
+}
+function renderManual(){
+  $('caseDesc').textContent='No case was attached to this link. Enter the details below.';
+  var m=$('manual');m.hidden=false;m.textContent='';
+  var typeOpts=Object.keys(TYPES).map(function(k){return {v:k,t:TYPES[k].name};});
+  m.appendChild(field({id:'m_store',label:'Store',type:'select',req:1,opts:CONFIG.STORES}));
+  m.appendChild(field({id:'m_date',label:'Trading date',type:'date',req:1}));
+  m.appendChild(field({id:'m_type',label:'Check',type:'select',req:1,optPairs:typeOpts,value:CASE.type}));
+  m.appendChild(field({id:'m_headline',label:'What was flagged',type:'text',req:1,hint:'For example: Cash short by £42.10'}));
+  m.appendChild(field({id:'m_to',label:'Area Coach email',type:'email',req:1,full:1}));
+  $('m_type').addEventListener('change',function(){CASE.type=this.value;$('subTitle').textContent=TYPES[CASE.type].name;renderQuestions();});
+}
+
+/* ---------- render questions ---------- */
+function field(q){
+  if(q.type==='head'){var h=el('div',{cls:'sech',id:'f_'+q.id,text:q.label});if(q.sub){h.appendChild(el('small',{text:q.sub}));}return h;}
+  var wrap=el('div',{cls:'f'+(q.full?' full':''),id:'f_'+q.id});
+  var lab=el('label',{cls:'q',for:q.id,text:q.label+' '});
+  if(q.req){lab.appendChild(el('span',{cls:'req',text:'*','aria-hidden':'true'}));}
+  wrap.appendChild(lab);
+  var input;
+  if(q.type==='select'){
+    input=el('select',{id:q.id,name:q.id});
+    input.appendChild(el('option',{value:'',text:'Select...'}));
+    if(q.optPairs){q.optPairs.forEach(function(o){input.appendChild(el('option',{value:o.v,text:o.t}));});}
+    else{q.opts.forEach(function(o){input.appendChild(el('option',{value:o,text:o}));});}
+    if(q.value){input.value=q.value;}
+  }else if(q.type==='yn'){
+    lab.removeAttribute('for');
+    input=el('div',{cls:'seg',id:q.id,role:'radiogroup','aria-label':q.label});
+    YN.forEach(function(v){
+      var r=el('input',{type:'radio',name:q.id,value:v});
+      var l=el('label',null,[r,document.createTextNode(v)]);
+      r.addEventListener('change',function(){Array.prototype.forEach.call(input.children,function(c){c.classList.toggle('on',c.firstChild.checked);});});
+      input.appendChild(l);
+    });
+  }else if(q.type==='multi'){
+    lab.removeAttribute('for');
+    input=el('div',{cls:'chips',id:q.id,role:'group','aria-label':q.label});
+    q.opts.forEach(function(v){
+      var c=el('input',{type:'checkbox',name:q.id,value:v});
+      var l=el('label',null,[c,document.createTextNode(v)]);
+      c.addEventListener('change',function(){l.classList.toggle('on',c.checked);});
+      input.appendChild(l);
+    });
+  }else if(q.type==='checks'){
+    lab.removeAttribute('for');
+    input=el('div',{cls:'chk',id:q.id});
+    q.items.forEach(function(it){
+      var seg=el('div',{cls:'seg',role:'radiogroup','aria-label':it.label});
+      q.opts.forEach(function(v){
+        var r=el('input',{type:'radio',name:q.id+'__'+it.id,value:v});
+        var l=el('label',null,[r,document.createTextNode(v)]);
+        r.addEventListener('change',function(){Array.prototype.forEach.call(seg.children,function(c){c.classList.toggle('on',c.firstChild.checked);});});
+        seg.appendChild(l);
+      });
+      input.appendChild(el('div',{cls:'r'},[el('span',{text:it.label}),seg]));
+    });
+  }else if(q.type==='calc'){
+    input=el('input',{type:'text',id:q.id,name:q.id,readonly:'readonly',tabindex:'-1',cls:'calc',placeholder:'-'});
+  }else if(q.type==='lines'){
+    lab.removeAttribute('for');
+    input=linesBlock(q);
+  }else if(q.type==='area'){
+    input=el('textarea',{id:q.id,name:q.id,maxlength:String(q.max||400)});
+  }else if(q.type==='money'){
+    input=el('input',{type:'number',step:'0.01',inputmode:'decimal',id:q.id,name:q.id,placeholder:'0.00'});
+  }else{
+    input=el('input',{type:q.type==='number'?'number':(q.type==='date'?'date':(q.type==='email'?'email':'text')),id:q.id,name:q.id,maxlength:'120'});
+    if(q.type==='number'){input.setAttribute('min','0');input.setAttribute('step','1');}
+  }
+  wrap.appendChild(input);
+  if(q.hint){wrap.appendChild(el('div',{cls:'hint',text:q.hint}));}
+  wrap.appendChild(el('div',{cls:'err',text:'This answer is needed.'}));
+  return wrap;
+}
+/* ---------- repeating lines ---------- */
+function money(n){n=Math.round(n*100)/100;return (n<0?'-':'')+'£'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function linesBlock(q){
+  var box=el('div',{cls:'lines',id:q.id}),rows=el('div'),tot=el('div',{cls:'tot'}),add=el('button',{type:'button',cls:'kz-btn sec sm',text:q.addLabel||'Add line'});
+  box.appendChild(rows);box.appendChild(el('div',{cls:'lfoot'},[add,tot]));
+  var tpl='24px '+q.cols.map(function(c){return 'minmax(0,'+(c.w||1)+'fr)';}).join(' ')+' 38px';
+  function renumber(){
+    Array.prototype.forEach.call(rows.children,function(r,i){r.firstChild.textContent=String(i+1);});
+    add.hidden=rows.children.length>=q.max;
+    if(q.sum){
+      var s=0;Array.prototype.forEach.call(rows.querySelectorAll('[data-col="'+q.sum+'"]'),function(i){var v=parseFloat(i.value);if(!isNaN(v))s+=v;});
+      tot.textContent=(q.totalLabel||'Total')+' '+money(s);
+      if(q.residual&&typeof CASE.amount==='number'){
+        var filled=box._rows?box._rows().some(function(o){return o.amount!=='';}):false;
+        box._residual=filled?Math.round((CASE.amount+s)*100)/100:null;
+        if(filled){tot.appendChild(el('small',{cls:box._residual===0?'ok':'diff',text:box._residual===0?'Fully explained':'Flagged '+money(CASE.amount)+', still unexplained '+money(box._residual)}));}
+      }
+      if(typeof CASE.amount==='number'&&q.matchAmount!==false){
+        var d=Math.round((s-Math.abs(CASE.amount))*100)/100;
+        tot.appendChild(el('small',{cls:d===0?'ok':'diff',text:d===0?'Matches the daily return':'Daily return '+money(Math.abs(CASE.amount))+', difference '+money(d)}));
+      }
+    }
+  }
+  function addRow(pre){
+    if(rows.children.length>=q.max)return;
+    var r=el('div',{cls:'lrow'});r.style.gridTemplateColumns=tpl;
+    r.appendChild(el('div',{cls:'n'}));
+    q.cols.forEach(function(c){
+      var i;
+      if(c.type==='select'){i=el('select',{'data-col':c.id,'aria-label':c.label});i.appendChild(el('option',{value:'',text:'Select...'}));c.opts.forEach(function(o){i.appendChild(el('option',{value:o,text:o}));});}
+      else if(c.type==='money'){i=el('input',{type:'number',step:'0.01',inputmode:'decimal','data-col':c.id,'aria-label':c.label,placeholder:'0.00'});}
+      else{i=el('input',{type:c.type==='time'?'time':(c.type==='date'?'date':'text'),'data-col':c.id,'aria-label':c.label,maxlength:'60'});}
+      if(pre&&pre[c.id]!==undefined&&pre[c.id]!==''){i.value=String(pre[c.id]);if(c.lock&&pre._locked){i.readOnly=true;i.tabIndex=-1;}}
+      if(c.calc||c.diff){i.readOnly=true;i.tabIndex=-1;}
+      r.appendChild(el('label',{cls:'c'},[el('span',{text:c.label+(c.req?' *':'')}),i]));
+    });
+    var x=el('button',{type:'button',cls:'x',title:'Remove this line','aria-label':'Remove this line',text:'×'});
+    if(pre&&pre._locked){x.hidden=true;}
+    x.addEventListener('click',function(){if(rows.children.length>1){rows.removeChild(r);}else{Array.prototype.forEach.call(r.querySelectorAll('input,select'),function(i){if(!i.readOnly)i.value='';});}renumber();saveDraft();});
+    r.appendChild(x);
+    r.addEventListener('input',function(){
+      q.cols.forEach(function(c){if(c.diff){var x1=parseFloat(r.querySelector('[data-col="'+c.diff[0]+'"]').value),x2=parseFloat(r.querySelector('[data-col="'+c.diff[1]+'"]').value);r.querySelector('[data-col="'+c.id+'"]').value=(isNaN(x1)||isNaN(x2))?'':(Math.round((x1-x2)*100)/100).toFixed(2);}if(c.calc){var s=0,any=false;c.calc.forEach(function(k){var v=parseFloat(r.querySelector('[data-col="'+k+'"]').value);if(!isNaN(v)){s+=v;any=true;}});r.querySelector('[data-col="'+c.id+'"]').value=any?(Math.round(s*100)/100).toFixed(2):'';}});
+      renumber();
+    });
+    rows.appendChild(r);r.dispatchEvent(new Event('input'));
+  }
+  add.addEventListener('click',function(){addRow();saveDraft();var last=rows.lastChild.querySelector('input:not([readonly]),select');if(last)last.focus();});
+  box._q=q;box._addRow=addRow;box._clear=function(){rows.textContent='';};
+  box._rows=function(){return Array.prototype.map.call(rows.children,function(r){var o={};q.cols.forEach(function(c){o[c.id]=String(r.querySelector('[data-col="'+c.id+'"]').value).trim();});return o;});};
+  var pre=(CASE.lines&&CASE.lines[q.id])||[];
+  if(pre.length){pre.slice(0,q.max).forEach(function(p){var c={};for(var k in p){c[k]=p[k];}c._locked=true;addRow(c);});}
+  else{var n=Math.min(q.max,Math.max(1,(CASE.lineCount&&CASE.lineCount[q.id])||q.start||1));for(var i=0;i<n;i++){addRow();}}
+  return box;
+}
+function lineRows(q){var b=$(q.id);return b&&b._rows?b._rows().filter(function(o){return Object.keys(o).some(function(k){return o[k]!=='';});}):[];}
+function lineProblem(q){
+  var rows=lineRows(q);if(!rows.length)return q.req?'Add at least one line.':'';
+  for(var i=0;i<rows.length;i++){for(var j=0;j<q.cols.length;j++){var c=q.cols[j];if(c.req&&rows[i][c.id]===''){return 'Line '+(i+1)+' is missing: '+c.label+'.';}}}
+  return '';
+}
+var ACTIVE=[];
+function renderQuestions(){
+  var host=$('questions');host.textContent='';
+  ACTIVE=TYPES[CASE.type].q.concat(TYPES[CASE.type].noCommon?[]:COMMON);
+  applyRole();
+  ACTIVE.forEach(function(q){host.appendChild(field(q));});
+  ACTIVE.forEach(function(q){
+    if(q.showIf){
+      var srcQ=ACTIVE.filter(function(s){return s.id===q.showIf.id;})[0];
+      var sync=function(){var v=val(srcQ),on=q.showIf.has?q.showIf.has.some(function(o){return picked(srcQ).indexOf(o)>=0;}):(v===q.showIf.eq);$('f_'+q.id).hidden=!on;};
+      $('f_'+q.showIf.id).addEventListener('change',sync);sync();
+    }
+  });
+  restoreDraft();recalc();
+}
+function applyRole(){
+  var ac=!!TYPES[CASE.type].ac;
+  $('invTitle').textContent=ac?'Your review':'Your investigation';
+  $('declDesc').textContent=ac?'Completed by the Area Coach.':'Completed by the RGM or the manager in charge.';
+  $('confirmText').textContent=ac?'I confirm I have reviewed this case and the information above is accurate.':'I confirm the information above is accurate and that I have checked the cash, paperwork and till reads myself.';
+  $('btnSubmit').textContent=ac?'Submit close-out':'Submit to Area Coach and Accounts';
+}
+function recalc(){
+  ACTIVE.forEach(function(q){if(q.type==='calc'&&$(q.id)){var a=parseFloat($(q.diff[0]).value),b=parseFloat($(q.diff[1]).value);$(q.id).value=(isNaN(a)||isNaN(b))?'':(Math.round((a-b)*100)/100).toFixed(2);}});
+}
+function renderDecl(){var d=$('decl');DECL.forEach(function(q){d.appendChild(field(q));});}
+
+function picked(q){return Array.prototype.map.call(document.querySelectorAll('input[name="'+q.id+'"]:checked'),function(c){return c.value;});}
+function val(q){
+  if(q.type==='head'){return '';}
+  if(q.type==='lines'){return lineRows(q);}
+  if(q.type==='multi'){return picked(q).join(', ');}
+  if(q.type==='checks'){
+    var parts=[],all=true;
+    q.items.forEach(function(it){var c=document.querySelector('input[name="'+q.id+'__'+it.id+'"]:checked');if(c){parts.push(it.id+'='+c.value);}else{all=false;}});
+    return (q.req&&!all)?'':parts.join('; ');
+  }
+  if(q.type==='yn'){var c=document.querySelector('input[name="'+q.id+'"]:checked');return c?c.value:'';}
+  var n=$(q.id);return n?String(n.value).trim():'';
+}
+function visible(q){var w=$('f_'+q.id);return w&&!w.hidden;}
+
+/* ---------- draft autosave (per case, this browser only) ---------- */
+function draftKey(){return 'kzfin3:'+(CASE.caseId||'manual')+':'+CASE.type;}
+function rawVal(q){
+  if(q.type==='checks'){var o=[];q.items.forEach(function(it){var c=document.querySelector('input[name="'+q.id+'__'+it.id+'"]:checked');if(c)o.push(it.id+'='+c.value);});return o.join('; ');}
+  return val(q);
+}
+function saveDraft(){try{var o={};ACTIVE.concat(DECL).forEach(function(q){if(q.type!=='head'&&q.type!=='calc')o[q.id]=rawVal(q);});localStorage.setItem(draftKey(),JSON.stringify(o));}catch(e){}}
+function restoreDraft(){
+  try{
+    var o=JSON.parse(localStorage.getItem(draftKey())||'{}');
+    ACTIVE.concat(DECL).forEach(function(q){
+      if(!o[q.id])return;
+      if(q.type==='lines'){
+        if(!o[q.id].length||(CASE.lines&&CASE.lines[q.id]))return;
+        var box=$(q.id);box._clear();o[q.id].forEach(function(r){box._addRow(r);});return;
+      }
+      if(q.type==='multi'){o[q.id].split(', ').forEach(function(v){Array.prototype.forEach.call(document.querySelectorAll('input[name="'+q.id+'"]'),function(c){if(c.value===v){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}});});return;}
+      if(q.type==='checks'){o[q.id].split('; ').forEach(function(kv){var i=kv.indexOf('=');var c=document.querySelector('input[name="'+q.id+'__'+kv.slice(0,i)+'"][value="'+kv.slice(i+1)+'"]');if(c){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));}});return;}
+      if(q.type==='yn'){var r=document.querySelector('input[name="'+q.id+'"][value="'+o[q.id]+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}}
+      else if($(q.id)){$(q.id).value=o[q.id];$(q.id).dispatchEvent(new Event('change',{bubbles:true}));}
+    });
+  }catch(e){}
+}
+
+/* ---------- validate and build the response ---------- */
+function validate(){
+  var firstBad=null;
+  function mark(id,bad){var w=$('f_'+id);if(!w)return;w.classList.toggle('bad',bad);if(bad&&!firstBad)firstBad=w;}
+  if(MANUAL){
+    ['m_store','m_date','m_type','m_headline'].forEach(function(id){mark(id,!String($(id).value).trim());});
+    mark('m_to',!validEmail(String($('m_to').value).trim()));
+  }
+  ACTIVE.concat(DECL).forEach(function(q){
+    if(q.type==='lines'){var p=visible(q)?lineProblem(q):'';var w=$('f_'+q.id);w.querySelector('.err').textContent=p||'This answer is needed.';mark(q.id,!!p);return;}
+    mark(q.id,!!q.req&&visible(q)&&!val(q));
+  });
+  mark('confirm',!$('confirm').checked);
+  if(firstBad){firstBad.scrollIntoView({behavior:'smooth',block:'center'});var foc=firstBad.querySelector('input,select,textarea');if(foc)foc.focus({preventScroll:true});}
+  return !firstBad;
+}
+function collect(){
+  if(MANUAL){
+    CASE.store=$('m_store').value;CASE.tradingDate=$('m_date').value;CASE.type=$('m_type').value;CASE.headline=$('m_headline').value.trim();
+    CASE.returnTo=[$('m_to').value.trim()];
+    CASE.caseId='KZ-'+CASE.tradingDate.replace(/-/g,'')+'-'+CASE.store.replace(/[^A-Za-z]/g,'').slice(0,3).toUpperCase()+'-'+CASE.type.toUpperCase()+'-M';
+  }
+  var answers={};
+  ACTIVE.forEach(function(q){if(q.type!=='head'&&visible(q)){var v=val(q);if(q.type==='lines'){if(v.length){answers[q.id]=v;if(q.residual&&$(q.id)._residual!==null&&$(q.id)._residual!==undefined){answers.unexplained=$(q.id)._residual.toFixed(2);}}}else if(v!==''){answers[q.id]=v;}}});
+  return {
+    caseId:CASE.caseId,store:CASE.store,tradingDate:CASE.tradingDate,check:CASE.type,flagged:CASE.headline,
+    answers:answers,completedBy:val(DECL[0]),role:val(DECL[1]),submitted:nowStamp(),confirmed:true
+  };
+}
+function subject(r){return '[KZ-FIN] '+r.caseId+' | KFC '+r.store+' | '+TYPES[r.check].name+' | RESPONSE';}
+function bodyText(r){
+  var L=['KZ-FIN RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Check: '+r.check,'Flagged: '+r.flagged,'Form: 3','--- Answers ---'];
+  Object.keys(r.answers).forEach(function(k){
+    var v=r.answers[k];
+    if(Array.isArray(v)){
+      var cols=Object.keys(v[0]);
+      L.push(k+' ('+v.length+'): '+cols.join(' | '));
+      v.forEach(function(row,i){L.push('  '+(i+1)+') '+cols.map(function(c){return row[c]===''?'-':row[c];}).join(' | '));});
+    }else{L.push(k+': '+String(v).replace(/\s*\n+\s*/g,' / '));}
+  });
+  L.push('--- Declaration ---','Completed by: '+r.completedBy+' ('+r.role+')','Submitted: '+r.submitted,'Confirmed accurate: Yes','KZ-FIN END');
+  return L.join('\n');
+}
+function mailto(r,body){
+  var u='mailto:'+CASE.returnTo.map(encodeURIComponent).join(',')+'?';
+  if(CASE.cc.length){u+='cc='+CASE.cc.map(encodeURIComponent).join(',')+'&';}
+  return u+'subject='+encodeURIComponent(subject(r))+'&body='+encodeURIComponent(body.replace(/\n/g,'\r\n'));
+}
+var LAST={r:null,body:'',link:''};
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(function(){return true;},function(){return legacyCopy(t);});}
+  return Promise.resolve(legacyCopy(t));
+}
+function legacyCopy(t){var a=el('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(a);return ok;}
+
+function showDone(mode){
+  var b=$('doneBody');b.textContent='';
+  var to=CASE.returnTo.concat(CASE.cc).join(', ');
+  if(mode==='posted'){
+    $('doneTitle').textContent='Submitted';
+    b.appendChild(el('p',{text:'Your response for case '+LAST.r.caseId+' has been sent. You do not need to do anything else.'}));
+    $('btnAgain').hidden=true;
+  }else{
+    $('doneTitle').textContent='Almost done: press Send in your email';
+    var ol=el('ol');
+    if(mode==='short'){
+      ol.appendChild(el('li',{text:'An email has opened and your response has been copied.'}));
+      ol.appendChild(el('li',{text:'Click in the email body, press Ctrl + V to paste, then press Send.'}));
+    }else{
+      ol.appendChild(el('li',{text:'An email has opened with your response already filled in.'}));
+      ol.appendChild(el('li',{text:'Check it and press Send. Do not change the subject line.'}));
+    }
+    ol.appendChild(el('li',{text:'No email opened? Press Copy response, then paste it into a new email to: '+to}));
+    b.appendChild(ol);
+    $('btnAgain').hidden=false;
+  }
+  $('out').textContent='Subject: '+subject(LAST.r)+'\n\n'+LAST.body;
+  $('done').classList.add('show');$('done').focus();$('done').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function submit(ev){
+  ev.preventDefault();
+  $('status').textContent='';
+  if(!validate()){$('status').textContent='Some answers are missing. They are marked in red.';return;}
+  if(!CASE.returnTo.length&&!CONFIG.SUBMIT_ENDPOINT){$('status').textContent='This form has no return address. Ask your Area Coach for a new link.';return;}
+  var r=collect(),body=bodyText(r);
+  LAST.r=r;LAST.body=body;
+  if(CONFIG.SUBMIT_ENDPOINT){
+    $('btnSubmit').disabled=true;$('status').textContent='Sending...';
+    fetch(CONFIG.SUBMIT_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subject:subject(r),to:CASE.returnTo,cc:CASE.cc,text:body,response:r})})
+      .then(function(res){if(!res.ok)throw new Error('HTTP '+res.status);$('status').textContent='';showDone('posted');try{localStorage.removeItem(draftKey());}catch(e){}})
+      .catch(function(){$('btnSubmit').disabled=false;$('status').textContent='Could not send directly. Opening an email instead.';viaEmail(r,body);});
+    return;
+  }
+  viaEmail(r,body);
+}
+function viaEmail(r,body){
+  var link=mailto(r,body);
+  if(link.length<=CONFIG.MAILTO_MAX){LAST.link=link;location.href=link;showDone('full');}
+  else{
+    LAST.link=mailto(r,'KZ-FIN RESPONSE\nCase: '+r.caseId+'\n\nPaste your response below this line (Ctrl + V), then press Send.\n');
+    copyText('Subject: '+subject(r)+'\n\n'+body).then(function(){location.href=LAST.link;showDone('short');});
+  }
+}
+
+/* ---------- wire up ---------- */
+renderCase();renderDecl();renderQuestions();
+$('frm').addEventListener('submit',submit);
+$('frm').addEventListener('input',function(e){var w=e.target.closest&&e.target.closest('.f');if(w)w.classList.remove('bad');recalc();saveDraft();});
+$('frm').addEventListener('change',saveDraft);
+$('btnPrint').addEventListener('click',function(){window.print();});
+$('btnCopy').addEventListener('click',function(){copyText('Subject: '+subject(LAST.r)+'\n\n'+LAST.body).then(function(ok){$('btnCopy').textContent=ok?'Copied':'Select the text above and copy';setTimeout(function(){$('btnCopy').textContent='Copy response';},2500);});});
+$('btnAgain').addEventListener('click',function(){if(LAST.link)location.href=LAST.link;});
+window.__kz={version:3,collect:collect,bodyText:bodyText,subject:subject,mailto:mailto,validate:validate,CASE:CASE};
+})();
+</script>
+</body>
+</html>
