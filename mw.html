@@ -105,15 +105,26 @@ pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;
         <div class="f" id="f_count_reason"><label class="q" for="count_reason">Why was it missed or short? <span class="req">*</span></label><select id="count_reason"></select><div class="err">Please choose a reason.</div></div>
       </div>
     </section>
+    <section class="card" id="acCard" hidden>
+      <h2>Area Coach close-out</h2>
+      <div class="desc">Check the lines above with the store, then answer below. These are questions to check, not conclusions. Keep names and any HR detail off this form.</div>
+      <div class="grid">
+        <div class="f" id="f_ac_checked"><label class="q">Have you checked this with the store? <span class="req">*</span></label><div class="seg" id="ac_checked"></div><div class="err">Please choose Yes or No.</div></div>
+        <div class="f" id="f_ac_outcome"><label class="q" for="ac_outcome">Outcome <span class="req">*</span></label><select id="ac_outcome"></select><div class="err">Please choose an outcome.</div></div>
+        <div class="f full" id="f_ac_find"><label class="q" for="ac_find">What did you find, and what was agreed? <span class="req">*</span></label><input type="text" id="ac_find" maxlength="200"><div class="hint">Up to 200 characters. No names.</div><div class="err">Please tell us what you found.</div></div>
+        <div class="f" id="f_ac_hr"><label class="q">HR referral needed? <span class="req">*</span></label><div class="seg" id="ac_hr"></div><div class="hint">Yes or No only. Give no detail here.</div><div class="err">Please choose Yes or No.</div></div>
+        <div class="f" id="f_ac_close"><label class="q">Close this case? <span class="req">*</span></label><div class="seg" id="ac_close"></div><div class="hint">No keeps it open and tells K&amp;Z Operations.</div><div class="err">Please choose Yes or No.</div></div>
+      </div>
+    </section>
     <section class="card" id="declCard">
       <h2>Declaration</h2>
-      <div class="desc">Completed by the RGM or the manager in charge.</div>
+      <div class="desc" id="declDesc">Completed by the RGM or the manager in charge.</div>
       <div class="grid">
         <div class="f" id="f_by"><label class="q" for="by">Your name <span class="req">*</span></label><input type="text" id="by" maxlength="40" autocomplete="name"><div class="err">Please enter your name.</div></div>
         <div class="f" id="f_role"><label class="q" for="role">Your role <span class="req">*</span></label><select id="role"></select><div class="err">Please choose your role.</div></div>
       </div>
       <div class="f full" id="f_confirm" style="margin-top:14px">
-        <label class="confirm"><input type="checkbox" id="confirm"><span>I confirm I have checked the stock for the lines above and the information is accurate.</span></label>
+        <label class="confirm"><input type="checkbox" id="confirm"><span id="confirmText">I confirm I have checked the stock for the lines above and the information is accurate.</span></label>
         <div class="err">Please tick to confirm.</div>
       </div>
       <div class="actions">
@@ -134,7 +145,7 @@ pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;
     </div>
   </section>
 
-  <div class="foot">K&amp;Z Holdings: missing and waste. Responses go to K&amp;Z Operations. Form MW 1.0.</div>
+  <div class="foot">K&amp;Z Holdings: missing and waste. Responses go to K&amp;Z Operations. Form MW 1.1.</div>
 </div>
 
 <!-- KZ_CASE_START -->
@@ -144,13 +155,15 @@ pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;
 <script>
 (function(){
 'use strict';
-var CONFIG={MAILTO_MAX:1900,TAG:'KZ-MW',FORM:'MW 1.0'};
+var CONFIG={MAILTO_MAX:1900,TAG:'KZ-MW',FORM:'MW 1.1'};
 var REASONS={
   waste:['Overproduction','Hold time expired','Equipment fault','Dropped or damaged','Out of date stock','Recorded on the wrong line','Other'],
   missing:['Count error','Delivery not booked in','Transfer not recorded','Waste not recorded','Portioning','Recorded on the wrong line','Unexplained','Other'],
   gain:['Count error','Delivery not booked in','Transfer not recorded','Recorded on the wrong line','Unexplained','Other']};
 var COUNT_REASONS=['Not enough time','Not on the task list','Did not know it was needed','System or tablet fault','Counted but not submitted','Other'];
 var ROLES=['RGM','ARGM','Shift manager','Manager in charge','Area Coach'];
+var AC_OUTCOMES=['Explained: count or booking error, now corrected','Explained: genuine waste, recorded correctly','Process gap found, coaching given','Not explained'];
+var AC=false;
 function $(id){return document.getElementById(id);}
 function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs){for(var k in attrs){if(k==='text'){n.textContent=attrs[k];}else if(k==='cls'){n.className=attrs[k];}else{n.setAttribute(k,attrs[k]);}}}(kids||[]).forEach(function(c){if(c)n.appendChild(c);});return n;}
 function pad(n){return (n<10?'0':'')+n;}
@@ -205,7 +218,7 @@ function fieldWrap(id,label,req,control,err,hint,full){
   kids.push(el('div',{cls:'err',text:err||'Required.'}));
   return el('div',{cls:'f'+(full?' full':''),id:'f_'+id},kids);
 }
-function segYN(id){var box=$(id);['Yes','No'].forEach(function(v){var i=el('input',{type:'radio',name:id,value:v});var l=el('label',null,[i,document.createTextNode(v)]);i.addEventListener('change',function(){Array.prototype.forEach.call(box.querySelectorAll('label'),function(x){x.classList.remove('on');});l.classList.add('on');onCount();save();});box.appendChild(l);});}
+function segYN(id){var box=$(id);['Yes','No'].forEach(function(v){var i=el('input',{type:'radio',name:id,value:v});var l=el('label',null,[i,document.createTextNode(v)]);i.addEventListener('change',function(){Array.prototype.forEach.call(box.querySelectorAll('label'),function(x){x.classList.remove('on');});l.classList.add('on');save();});box.appendChild(l);});}
 function yn(id){var c=document.querySelector('input[name="'+id+'"]:checked');return c?c.value:'';}
 
 function render(){
@@ -217,6 +230,9 @@ function render(){
   $('caseRef').textContent=CASE.caseId;
   $('subTitle').textContent='KFC '+CASE.store+', '+fmtDate(CASE.tradingDate);
   if(CASE.due)$('dueLine').textContent='Reply by '+fmtDateTime(CASE.due);
+  AC=CASE.type==='mwac';
+  if(AC){renderAC();}
+  else{
   $('introDesc').textContent='This is a note of what stood out. The stock figures are already filled in from the system. Check each line, recount if the figures look wrong, and tell us what happened.';
   $('introBody').appendChild(el('div',{cls:'note',text:CASE.headline}));
   $('introBody').appendChild(el('div',{cls:'hint',text:'Core chicken lines are checked against '+(CASE.limit||10)+'% of usage. Other lines are checked against £10 a line. Do not name team members on this form.'}));
@@ -241,9 +257,10 @@ function render(){
     $('countDesc').textContent=cn.n===0?'No daily count was recorded for this day.':('Only '+cn.n+' lines were counted. The minimum is '+cn.min+'.');
     segYN('count_done');
     var s=$('count_reason');s.appendChild(el('option',{value:'',text:'Choose'}));COUNT_REASONS.forEach(function(o){s.appendChild(el('option',{value:o,text:o}));});
-    onCount();
+  }
   }
   var r=$('role');r.appendChild(el('option',{value:'',text:'Choose'}));ROLES.forEach(function(o){r.appendChild(el('option',{value:o,text:o}));});
+  if(AC)r.value='Area Coach';
   restore();
   $('frm').addEventListener('input',save);$('frm').addEventListener('change',save);
   $('frm').addEventListener('submit',submit);
@@ -251,26 +268,43 @@ function render(){
   $('btnCopy').addEventListener('click',function(){copyText(LAST.body).then(function(ok){$('btnCopy').textContent=ok?'Copied':'Select the text above and copy it';});});
   $('btnAgain').addEventListener('click',function(){location.href=LAST.link;});
 }
-function onCount(){var w=$('f_count_reason');if(w)w.hidden=false;}
 
+function renderAC(){
+  document.querySelector('.hdr h1').textContent='Missing & Waste: Area Coach Close-out';
+  $('introDesc').textContent='The store has replied to this case. Check each line with the store, then complete the close-out below.';
+  $('introBody').appendChild(el('div',{cls:'note',text:CASE.headline}));
+  var t=el('table',{cls:'walk'});
+  t.appendChild(el('tr',null,['Line','What was noted','What the store said','What to look at'].map(function(h,i){var th=el('th',{text:h});th.style.textAlign='left';return th;})));
+  (CASE.lines||[]).forEach(function(x){var tr=el('tr',null,[x.k,x.noted,x.said,x.note].map(function(v){var td=el('td',{text:v||''});td.style.textAlign='left';td.style.whiteSpace='normal';return td;}));t.appendChild(tr);});
+  $('introBody').appendChild(el('div',{cls:'walkwrap'},[t]));
+  if(CASE.extra)$('introBody').appendChild(el('div',{cls:'hint',text:CASE.extra}));
+  $('acCard').hidden=false;['ac_checked','ac_hr','ac_close'].forEach(segYN);
+  var s=$('ac_outcome');s.appendChild(el('option',{value:'',text:'Choose'}));AC_OUTCOMES.forEach(function(o){s.appendChild(el('option',{value:o,text:o}));});
+  $('declDesc').textContent='Completed by the Area Coach.';
+  $('confirmText').textContent='I confirm I have checked this with the store and the information is accurate.';
+}
 /* ---------- draft: kept only in this browser, never sent anywhere ---------- */
-function key(){return 'kzmw1:'+CASE.caseId;}
-function ids(){var a=['by','role','count_reason'];CASE.lines.forEach(function(x,i){a.push('rs_'+i,'ex_'+i);(x.u||[]).forEach(function(u,j){a.push('rc_'+i+'_'+j);});});return a;}
-function save(){try{var o={};ids().forEach(function(id){var n=$(id);if(n)o[id]=n.value;});o.count_done=yn('count_done');localStorage.setItem(key(),JSON.stringify(o));}catch(e){}}
+function key(){return 'kzmw1:'+CASE.caseId+(AC?':ac':'');}
+function ids(){var a=['by','role','count_reason'];if(AC)return ['by','role','ac_outcome','ac_find'];CASE.lines.forEach(function(x,i){a.push('rs_'+i,'ex_'+i);(x.u||[]).forEach(function(u,j){a.push('rc_'+i+'_'+j);});});return a;}
+function save(){try{var o={};ids().forEach(function(id){var n=$(id);if(n)o[id]=n.value;});o.count_done=yn('count_done');['ac_checked','ac_hr','ac_close'].forEach(function(k){o[k]=yn(k);});localStorage.setItem(key(),JSON.stringify(o));}catch(e){}}
 function restore(){try{var o=JSON.parse(localStorage.getItem(key())||'null');if(!o)return;ids().forEach(function(id){var n=$(id);if(n&&o[id]!==undefined)n.value=o[id];});
-  if(o.count_done){var c=document.querySelector('input[name="count_done"][value="'+o.count_done+'"]');if(c){c.checked=true;c.parentNode.classList.add('on');}}}catch(e){}}
+  ['count_done','ac_checked','ac_hr','ac_close'].forEach(function(k){if(o[k]){var c=document.querySelector('input[name="'+k+'"][value="'+o[k]+'"]');if(c){c.checked=true;c.parentNode.classList.add('on');}}});}catch(e){}}
 
 function validate(){
   var first=null;
   function mark(id,bad){var w=$('f_'+id);if(!w)return;w.classList.toggle('bad',bad);if(bad&&!first)first=w;}
+  if(AC){['ac_checked','ac_hr','ac_close'].forEach(function(k){mark(k,!yn(k));});mark('ac_outcome',!$('ac_outcome').value);mark('ac_find',!clean($('ac_find').value));}
+  else{
   CASE.lines.forEach(function(x,i){mark('rs_'+i,!$('rs_'+i).value);mark('ex_'+i,!clean($('ex_'+i).value));});
   if(CASE.count&&CASE.count.flag){mark('count_done',!yn('count_done'));mark('count_reason',!$('count_reason').value);}
+  }
   mark('by',!clean($('by').value));mark('role',!$('role').value);mark('confirm',!$('confirm').checked);
   if(first){first.scrollIntoView({behavior:'smooth',block:'center'});}
   return !first;
 }
 function collect(){
   var r={caseId:CASE.caseId,store:CASE.store,tradingDate:CASE.tradingDate,lines:[],by:clean($('by').value),role:$('role').value,submitted:nowStamp()};
+  if(AC){r.ac={checked:yn('ac_checked'),outcome:$('ac_outcome').value,find:clean($('ac_find').value),hr:yn('ac_hr'),close:yn('ac_close')};return r;}
   CASE.lines.forEach(function(x,i){
     var rc=[];(x.u||[]).forEach(function(u,j){var v=$('rc_'+i+'_'+j).value;if(v!=='')rc.push((x.u.length>1?clean(u.n)+'=':'')+v);});
     r.lines.push({name:clean(x.k),flag:x.f.join('+'),reason:$('rs_'+i).value,recount:rc.join('; '),what:clean($('ex_'+i).value)});
@@ -278,9 +312,11 @@ function collect(){
   if(CASE.count&&CASE.count.flag){r.count={done:yn('count_done'),reason:$('count_reason').value};}
   return r;
 }
-function subject(r){return '['+CONFIG.TAG+'] '+r.caseId+' | KFC '+r.store+' | Daily check | RESPONSE';}
+function subject(r){return '['+CONFIG.TAG+'] '+r.caseId+' | KFC '+r.store+' | '+(AC?'Area Coach close-out':'Daily check')+' | RESPONSE';}
 function bodyText(r){
-  var L=[CONFIG.TAG+' RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Form: '+CONFIG.FORM,'--- Lines ---'];
+  var L=[CONFIG.TAG+' RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Form: '+CONFIG.FORM];
+  if(r.ac){L.splice(4,0,'Check: acclose');L.push('--- Close-out ---','Checked with store: '+r.ac.checked,'Outcome: '+r.ac.outcome,'Findings: '+r.ac.find,'HR referral: '+r.ac.hr,'Close case: '+r.ac.close);}
+  else{L.push('--- Lines ---');}
   r.lines.forEach(function(l,i){L.push((i+1)+') '+l.name+' | '+l.flag+' | '+l.reason+' | recount: '+(l.recount||'none')+' | '+l.what);});
   if(r.count){L.push('--- Count ---','Count done: '+r.count.done+' | '+r.count.reason);}
   L.push('--- Declaration ---','Completed by: '+r.by+' ('+r.role+')','Submitted: '+r.submitted,'Confirmed accurate: Yes',CONFIG.TAG+' END');
