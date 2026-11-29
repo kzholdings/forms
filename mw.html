@@ -155,7 +155,7 @@ pre.out{background:var(--canvas);border:1px solid var(--line);border-radius:7px;
 <script>
 (function(){
 'use strict';
-var CONFIG={MAILTO_MAX:1900,TAG:'KZ-MW',FORM:'MW 1.1'};
+var CONFIG={MAILTO_MAX:1900,TAG:'KZ-MW',FORM:'MW 1.2'};
 var REASONS={
   waste:['Overproduction','Hold time expired','Equipment fault','Dropped or damaged','Out of date stock','Recorded on the wrong line','Other'],
   missing:['Count error','Delivery not booked in','Transfer not recorded','Waste not recorded','Portioning','Recorded on the wrong line','Unexplained','Other'],
@@ -163,9 +163,10 @@ var REASONS={
 var COUNT_REASONS=['Not enough time','Not on the task list','Did not know it was needed','System or tablet fault','Counted but not submitted','Other'];
 var ROLES=['RGM','ARGM','Shift manager','Manager in charge','Area Coach'];
 var AC_OUTCOMES=['Explained: count or booking error, now corrected','Explained: genuine waste, recorded correctly','Process gap found, coaching given','Not explained'];
-var AC=false;
+var AC=false,WK=false;
 function $(id){return document.getElementById(id);}
 function el(tag,attrs,kids){var n=document.createElement(tag);if(attrs){for(var k in attrs){if(k==='text'){n.textContent=attrs[k];}else if(k==='cls'){n.className=attrs[k];}else{n.setAttribute(k,attrs[k]);}}}(kids||[]).forEach(function(c){if(c)n.appendChild(c);});return n;}
+function shortDate(iso){if(!iso)return '';var d=new Date(iso+'T12:00:00');if(isNaN(d))return iso;return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});}
 function pad(n){return (n<10?'0':'')+n;}
 function fmtDate(iso){if(!iso)return '';var d=new Date(iso.length===10?iso+'T12:00:00':iso);if(isNaN(d))return iso;return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 function fmtDateTime(iso){var d=new Date(iso);if(isNaN(d))return iso;return d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+' '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
@@ -186,10 +187,10 @@ var CASE=loadCase();
 
 function flagText(x){
   var out=[];
-  if(x.f.indexOf('waste')>=0)out.push({cls:'flag',t:'Waste '+money(x.wv)+(x.wp!==null&&x.wp!==undefined?', '+x.wp+'% of usage':'')});
+  if(x.f.indexOf('waste')>=0)out.push({cls:'flag',t:'Waste '+money(x.wv)+(x.wp!==null&&x.wp!==undefined?', '+x.wp+'% of usage':'')+(WK?' for the week':'')});
   var core=x.g==='core',amt=core?x.mn:x.mv;
-  if(x.f.indexOf('missing')>=0)out.push({cls:'flag',t:'Missing '+money(amt)+(x.mp!==null&&x.mp!==undefined?', '+Math.abs(x.mp)+'% of usage':'')+(core?' over two days':'')});
-  if(x.f.indexOf('gain')>=0)out.push({cls:'gain',t:'Gain '+money(amt)+(x.mp!==null&&x.mp!==undefined?', '+Math.abs(x.mp)+'% of usage':'')+(core?' over two days':'')});
+  if(x.f.indexOf('missing')>=0)out.push({cls:'flag',t:'Missing '+money(amt)+(x.mp!==null&&x.mp!==undefined?', '+Math.abs(x.mp)+'% of usage':'')+(WK?' for the week':(core?' over two days':''))});
+  if(x.f.indexOf('gain')>=0)out.push({cls:'gain',t:'Gain '+money(amt)+(x.mp!==null&&x.mp!==undefined?', '+Math.abs(x.mp)+'% of usage':'')+(WK?' for the week':(core?' over two days':''))});
   return out;
 }
 function reasonsFor(x){var seen={},out=[];x.f.forEach(function(k){(REASONS[k]||[]).forEach(function(r){if(!seen[r]){seen[r]=1;out.push(r);}});});
@@ -199,11 +200,11 @@ function walkTable(u,f){
   var fw=f.indexOf('waste')>=0,fm=f.indexOf('missing')>=0||f.indexOf('gain')>=0;
   var t=el('table',{cls:'walk'});
   t.appendChild(el('tr',null,[el('th',{text:u.n}),el('th',{text:''}),el('th',{text:'Units'})]));
-  t.appendChild(row('Opening stock',q(u.o),''));
-  t.appendChild(row('Deliveries',q(u.d),'+'));
+  t.appendChild(row(WK?'Opening stock on Monday':'Opening stock',u.o===null||u.o===undefined?'not recorded':q(u.o),''));
+  t.appendChild(row(WK?'Deliveries in the week':'Deliveries',q(u.d),'+'));
   if(num(u.ti))t.appendChild(row('Transfers in',q(u.ti),'+'));
   if(num(u.to))t.appendChild(row('Transfers out',q(u.to),'-'));
-  t.appendChild(row('Closing count',q(u.c),'-'));
+  t.appendChild(row(WK?'Closing count on Sunday':'Closing count',WK&&(u.c===null||u.c===undefined)?'not recorded':q(u.c),'-'));
   t.appendChild(row('Used',q(u.a),'=','tot'));
   t.appendChild(row('Sold (what the tills say should have been used)',q(u.t),'-'));
   t.appendChild(row('Waste recorded',q(u.w),'-',fw?'bad':''));
@@ -228,14 +229,17 @@ function render(){
     $('frm').hidden=true;return;
   }
   $('caseRef').textContent=CASE.caseId;
-  $('subTitle').textContent='KFC '+CASE.store+', '+fmtDate(CASE.tradingDate);
+  WK=CASE.type==='mww';
+  $('subTitle').textContent='KFC '+CASE.store+', '+(WK?'week '+shortDate(CASE.weekFrom)+' to '+shortDate(CASE.tradingDate):fmtDate(CASE.tradingDate));
+  if(WK){document.querySelector('.hdr h1').textContent='Missing & Waste: Monday Check';document.title='K&Z Missing & Waste: Monday Check';}
   if(CASE.due)$('dueLine').textContent='Reply by '+fmtDateTime(CASE.due);
   AC=CASE.type==='mwac';
   if(AC){renderAC();}
   else{
-  $('introDesc').textContent='This is a note of what stood out. The stock figures are already filled in from the system. Check each line, recount if the figures look wrong, and tell us what happened.';
+  $('introDesc').textContent=WK?'This is your Monday check for the week, after the Sunday full count. The figures for each line are the totals for the week, already filled in from the system. Check each line against your own records, recount if the figures look wrong, and tell us what happened.':'This is a note of what stood out. The stock figures are already filled in from the system. Check each line, recount if the figures look wrong, and tell us what happened.';
   $('introBody').appendChild(el('div',{cls:'note',text:CASE.headline}));
-  $('introBody').appendChild(el('div',{cls:'hint',text:'Core chicken lines are checked against '+(CASE.limit||10)+'% of usage. Other lines are checked against £10 a line. Do not name team members on this form.'}));
+  if(WK&&CASE.extra)$('introBody').appendChild(el('div',{cls:'hint',text:CASE.extra}));
+  $('introBody').appendChild(el('div',{cls:'hint',text:WK?'Core chicken lines are shown when waste or missing is over '+(CASE.limit||10)+'% of the week\'s usage. The other lines are your ten largest by missing or gain value for the week. Do not name team members on this form.':'Core chicken lines are checked against '+(CASE.limit||10)+'% of usage. Other lines are checked against £10 a line. Do not name team members on this form.'}));
   var host=$('lines');
   CASE.lines.forEach(function(x,i){
     var h=el('h2',null,[document.createTextNode((i+1)+'. '+x.k),el('span',{cls:'badge '+(x.g==='core'?'core':'oth'),text:x.g==='core'?'Core chicken':'Other line'})]);
@@ -245,7 +249,7 @@ function render(){
     var g=el('div',{cls:'grid'});
     (x.u||[]).forEach(function(u,j){
       var inp=el('input',{type:'number',id:'rc_'+i+'_'+j,step:'any',inputmode:'decimal',placeholder:'Leave blank if the count is right'});
-      g.appendChild(fieldWrap('rc_'+i+'_'+j,'Recount of closing stock'+(x.u.length>1?': '+u.n:''),0,inp,'','System closing count: '+q(u.c)+' units.'));
+      g.appendChild(fieldWrap('rc_'+i+'_'+j,'Recount of closing stock'+(x.u.length>1?': '+u.n:''),0,inp,'',(WK?'System closing count on Sunday: ':'System closing count: ')+(u.c===null||u.c===undefined?'not recorded':q(u.c)+' units')+'.'));
     });
     g.appendChild(fieldWrap('rs_'+i,'Reason',1,select('rs_'+i,reasonsFor(x)),'Please choose a reason.'));
     g.appendChild(fieldWrap('ex_'+i,'What happened?',1,el('input',{type:'text',id:'ex_'+i,maxlength:'120'}),'Please tell us what happened.','One short sentence. Up to 120 characters.',1));
@@ -312,11 +316,11 @@ function collect(){
   if(CASE.count&&CASE.count.flag){r.count={done:yn('count_done'),reason:$('count_reason').value};}
   return r;
 }
-function subject(r){return '['+CONFIG.TAG+'] '+r.caseId+' | KFC '+r.store+' | '+(AC?'Area Coach close-out':'Daily check')+' | RESPONSE';}
+function subject(r){return '['+CONFIG.TAG+'] '+r.caseId+' | KFC '+r.store+' | '+(AC?'Area Coach close-out':(WK?'Monday check':'Daily check'))+' | RESPONSE';}
 function bodyText(r){
   var L=[CONFIG.TAG+' RESPONSE','Case: '+r.caseId,'Store: KFC '+r.store,'Trading date: '+r.tradingDate,'Form: '+CONFIG.FORM];
   if(r.ac){L.splice(4,0,'Check: acclose');L.push('--- Close-out ---','Checked with store: '+r.ac.checked,'Outcome: '+r.ac.outcome,'Findings: '+r.ac.find,'HR referral: '+r.ac.hr,'Close case: '+r.ac.close);}
-  else{L.push('--- Lines ---');}
+  else{if(WK)L.splice(4,0,'Check: weekly');L.push('--- Lines ---');}
   r.lines.forEach(function(l,i){L.push((i+1)+') '+l.name+' | '+l.flag+' | '+l.reason+' | recount: '+(l.recount||'none')+' | '+l.what);});
   if(r.count){L.push('--- Count ---','Count done: '+r.count.done+' | '+r.count.reason);}
   L.push('--- Declaration ---','Completed by: '+r.by+' ('+r.role+')','Submitted: '+r.submitted,'Confirmed accurate: Yes',CONFIG.TAG+' END');
